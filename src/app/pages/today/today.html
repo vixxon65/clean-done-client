@@ -1,0 +1,72 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Clean & Done</h1>
+      <p class="subtitle">Today’s Tasks</p>
+    </div>
+
+    <span class="pill">{{ tasks.length }} task{{ tasks.length === 1 ? '' : 's' }}</span>
+  </header>
+
+  <section class="card">
+    <form (ngSubmit)="add()" #f="ngForm" class="form">
+      <div class="row">
+        <label>
+          Task
+          <input
+            name="title"
+            [(ngModel)]="newTitle"
+            placeholder="e.g., Vacuum living room"
+            required />
+        </label>
+
+        <label>
+          Room
+          <input
+            name="room"
+            [(ngModel)]="newRoom"
+            placeholder="Kitchen, Bath, Den..." />
+        </label>
+
+        <label class="date">
+          Due
+          <input
+            name="dueDate"
+            type="date"
+            [(ngModel)]="newDueDate"
+            required />
+        </label>
+
+        <button class="primary" type="submit" [disabled]="f.invalid || saving">
+          {{ saving ? 'Saving…' : 'Add Task' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="state" *ngIf="loading">Loading…</div>
+
+    <ul class="list" *ngIf="!loading">
+      <li class="item" *ngFor="let t of tasks">
+        <div class="item-text">
+          <div class="title">{{ t.title }}</div>
+          <div class="meta">{{ t.room || 'No room' }}</div>
+        </div>
+
+        <button class="ghost" (click)="complete(t.taskId)" [disabled]="saving">
+          Done
+        </button>
+      </li>
+    </ul>
+
+    <div class="state" *ngIf="!loading && tasks.length === 0">
+      No tasks due today 🎉
+    </div>
+
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  </section>
+
+  <footer class="footer">
+    <span>API: localhost:5125</span>
+    <span>UI: localhost:4300</span>
+  </footer>
+</div>
